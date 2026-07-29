@@ -324,28 +324,13 @@ Vector3f AttitudeControl::update(
 	 */
 	const Vector3f angular_velocity_correction = omega_d_current;
 	/*
-	 * Fixed gains:
-	 *
-	 *     K_R     = diag(10, 10, 10)
-	 *     K_omega = diag(6, 6, 6)
-	 */
-	const Vector3f k_R(
-		25.f,
-		25.f,
-		25.f);
-
-	const Vector3f k_omega(
-		10.f,
-		10.f,
-		10.f);
-
-	/*
 	 * Desired angular acceleration:
 	 *
 	 *     dot(omega)* =   K_omega*(omega_d - omega)+ K_R*e_R   */
 
-	const Vector3f angular_acceleration_setpoint = angular_velocity_correction.emult(k_omega)
-							+ e_R.emult(k_R) ;
+	const Vector3f angular_acceleration_setpoint =
+		angular_velocity_correction
+		+ e_R.emult(_geometric_attitude_gain);
 
 	return angular_acceleration_setpoint;
 }

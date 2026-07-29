@@ -158,3 +158,69 @@ PARAM_DEFINE_FLOAT(MC_YAWRATE_MAX, 200.0f);
  * @group Multicopter Position Control
  */
 PARAM_DEFINE_FLOAT(MC_MAN_TILT_TAU, 0.0f);
+
+/**
+ * Geometric attitude roll gain
+ *
+ * @min 0.0
+ * @max 50.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Attitude Control
+ */
+PARAM_DEFINE_FLOAT(MC_EXT_KR_R, 16.0f);
+
+/**
+ * Geometric attitude pitch gain
+ *
+ * @min 0.0
+ * @max 50.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Attitude Control
+ */
+PARAM_DEFINE_FLOAT(MC_EXT_KR_P, 16.0f);
+
+/**
+ * Geometric attitude yaw gain
+ *
+ * @min 0.0
+ * @max 50.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Attitude Control
+ */
+PARAM_DEFINE_FLOAT(MC_EXT_KR_Y, 16.0f);
+
+/**
+ * Geometric angular velocity roll gain
+ *
+ * @min 0.0
+ * @max 50.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Attitude Control
+ */
+PARAM_DEFINE_FLOAT(MC_EXT_KW_R, 8.0f);
+
+/**
+ * Geometric angular velocity pitch gain
+ *
+ * @min 0.0
+ * @max 50.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Attitude Control
+ */
+PARAM_DEFINE_FLOAT(MC_EXT_KW_P, 8.0f);
+
+/**
+ * Geometric angular velocity yaw gain
+ *
+ * @min 0.0
+ * @max 50.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Attitude Control
+ */
+PARAM_DEFINE_FLOAT(MC_EXT_KW_Y, 8.0f);

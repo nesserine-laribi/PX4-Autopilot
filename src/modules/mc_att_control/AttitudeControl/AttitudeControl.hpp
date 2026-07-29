@@ -75,6 +75,13 @@ public:
 	void setAngularVelocityGain(
 		const matrix::Vector3f &angular_velocity_gain);
 
+	/* Set the gains used by the geometric angular-acceleration controller. */
+	void setGeometricGains(const matrix::Vector3f &attitude_gain, const matrix::Vector3f &angular_velocity_gain)
+	{
+		_geometric_attitude_gain = attitude_gain;
+		_geometric_angular_velocity_gain = angular_velocity_gain;
+	}
+
 	/*
 	 * Existing PX4 body-rate limits.
 	 *
@@ -308,6 +315,8 @@ private:
 	 *     K_omega = diag(k_wx, k_wy, k_wz)
 	 */
 	matrix::Vector3f _angular_velocity_gain{};
+	matrix::Vector3f _geometric_attitude_gain{16.f, 16.f, 16.f};
+	matrix::Vector3f _geometric_angular_velocity_gain{8.f, 8.f, 8.f};
 
 	/*
 	 * Existing PX4 rate limits, used only by update(R).

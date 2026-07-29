@@ -241,19 +241,45 @@ MulticopterRateControl::Run()
 			}
 
 			// run rate controller
+
+
 			const Vector3f J_diag(0.029125f, 0.029125f, 0.055225f);
 
-	                const Vector3f Komega(10.0f, 10.0f, 10.0f);
-
+	                const Vector3f Komega(8.0f, 8.0f, 8.0f);
+			/*
 			Vector3f dw_s = (_rates_setpoint-rates.emult(Komega));
 			Vector3f attitude_setpoint = J_diag.emult(dw_s) + rates.cross(J_diag.emult(rates));
 
-			const Vector3f tau_max(2.96f, 1.83f, 0.84f);
+						// Constantes géométriques et physiques (calculées une fois, hors boucle)
+			static constexpr float LX = 0.26f;      // bras total sur x (rotor_0+rotor_2 ou rotor_1+rotor_3)
+			static constexpr float LY = 0.42f;      // bras total sur y (rotor_1+rotor_2 ou rotor_0+rotor_3)
+			static constexpr float KM = 0.06f;      // momentConstant
+			static constexpr float F_MAX = 7.066f;  // poussée max par rotor (N), ou 1.f si tout est normalisé
+
+			// --- dans la boucle de contrôle, à chaque itération ---
+			const float delta_max = fminf(_hover_thrust, 1.f - _hover_thrust); // marge différentielle normalisée [0, 0.5]
+
+			Vector3f tau_max;
+			tau_max(0) = LY * delta_max * F_MAX; // tau_x,max
+			tau_max(1) = LX * delta_max * F_MAX; // tau_y,max
+			tau_max(2) = 2.f * KM * delta_max * F_MAX; // tau_z,max
+
+			// clamp de sécurité pour éviter division par ~0 si hover_thrust -> 0 ou 1
+			tau_max(0) = fmaxf(tau_max(0), 1e-3f);
+			tau_max(1) = fmaxf(tau_max(1), 1e-3f);
+			tau_max(2) = fmaxf(tau_max(2), 1e-3f);
+
+
 			Vector3f torque_setpoint;
 
 			torque_setpoint(0) = attitude_setpoint(0) / tau_max(0);
 			torque_setpoint(1) = attitude_setpoint(1) / tau_max(1);
 			torque_setpoint(2) = attitude_setpoint(2) / tau_max(2);
+			*/
+			// run rate controller
+			Vector3f torque_setpoint =
+				_rate_control.update(rates, _rates_setpoint, angular_accel, dt, _maybe_landed || _landed);
+
 
 			for (int i = 0; i < 3; i++) {
 				torque_setpoint(i) = math::constrain(torque_setpoint(i), -1.f, 1.f);

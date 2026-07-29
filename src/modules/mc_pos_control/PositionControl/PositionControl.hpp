@@ -95,6 +95,17 @@ public:
 	void setVelocityGains(const matrix::Vector3f &P, const matrix::Vector3f &I, const matrix::Vector3f &D);
 
 	/**
+	 * Set the gains for the direct position/velocity PD control law.
+	 * @param position 3D position-error gains
+	 * @param velocity 3D velocity-error gains
+	 */
+	void setDirectPdGains(const matrix::Vector3f &position, const matrix::Vector3f &velocity)
+	{
+		_gain_direct_pos = position;
+		_gain_direct_vel = velocity;
+	}
+
+	/**
 	 * Set the maximum velocity to execute with feed forward and position control
 	 * @param vel_horizontal horizontal velocity limit
 	 * @param vel_up upwards velocity limit
@@ -222,6 +233,8 @@ private:
 	matrix::Vector3f _gain_vel_p;
 	matrix::Vector3f _gain_vel_i;
 	matrix::Vector3f _gain_vel_d;
+	matrix::Vector3f _gain_direct_pos{1.f, 1.f, 1.f};
+	matrix::Vector3f _gain_direct_vel{2.f, 2.f, 2.f};
 
 	// Limits
 	float _lim_vel_horizontal{};

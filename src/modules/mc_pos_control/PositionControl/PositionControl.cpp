@@ -144,17 +144,6 @@ void PositionControl::_positionControl()
 
 void PositionControl::_velocityControl(const float dt)
 {
-	// --- Constant gains (hardcoded for testing) ---
-	// Replace with tuned values; keep xy and z separate since a quadrotor's
-	// vertical and horizontal dynamics are rarely symmetric.
-	static constexpr float KP_XY = 4.0f;
-	static constexpr float KP_Z  = 4.0f;
-	static constexpr float KV_XY = 4.0f;
-	static constexpr float KV_Z  = 4.0f;
-
-	const Vector3f k_p(KP_XY, KP_XY, KP_Z);
-	const Vector3f k_v(KV_XY, KV_XY, KV_Z);
-
 	// --- Position error: ep = x_d - x ---
 	Vector3f e_p = _pos_sp - _pos;
 	ControlMath::setZeroIfNanVector3f(e_p);
@@ -168,7 +157,7 @@ void PositionControl::_velocityControl(const float dt)
 	ControlMath::setZeroIfNanVector3f(acc_ff);
 
 	// a_sp = ddx_d + kp*ep + kv*ev
-	_acc_sp = acc_ff + e_p.emult(k_p) + e_v.emult(k_v);
+	_acc_sp = acc_ff + e_p.emult(_gain_direct_pos) + e_v.emult(_gain_direct_vel);
 
 	_accelerationControl();
 

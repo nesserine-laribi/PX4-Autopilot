@@ -129,3 +129,47 @@ PARAM_DEFINE_FLOAT(MPC_ACC_HOR_MAX, 5.f);
  * @group Multicopter Position Control
  */
 PARAM_DEFINE_FLOAT(MPC_JERK_MAX, 8.f);
+
+/**
+ * Custom XY position gain
+ *
+ * @min 0.0
+ * @max 20.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Position Control
+ */
+PARAM_DEFINE_FLOAT(MPC_EXT_KP_XY, 1.0f);
+
+/**
+ * Custom Z position gain
+ *
+ * @min 0.0
+ * @max 20.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Position Control
+ */
+PARAM_DEFINE_FLOAT(MPC_EXT_KP_Z, 1.0f);
+
+/**
+ * Custom XY velocity gain
+ *
+ * @min 0.0
+ * @max 20.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Position Control
+ */
+PARAM_DEFINE_FLOAT(MPC_EXT_KV_XY, 2.0f);
+
+/**
+ * Custom Z velocity gain
+ *
+ * @min 0.0
+ * @max 20.0
+ * @decimal 2
+ * @increment 0.1
+ * @group Multicopter Position Control
+ */
+PARAM_DEFINE_FLOAT(MPC_EXT_KV_Z, 2.0f);

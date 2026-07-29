@@ -155,6 +155,12 @@ private:
 		(ParamFloat<px4::params::MC_PITCH_P>)       _param_mc_pitch_p,
 		(ParamFloat<px4::params::MC_YAW_P>)         _param_mc_yaw_p,
 		(ParamFloat<px4::params::MC_YAW_WEIGHT>)    _param_mc_yaw_weight,
+		(ParamFloat<px4::params::MC_EXT_KR_R>)      _param_mc_ext_kr_r,
+		(ParamFloat<px4::params::MC_EXT_KR_P>)      _param_mc_ext_kr_p,
+		(ParamFloat<px4::params::MC_EXT_KR_Y>)      _param_mc_ext_kr_y,
+		(ParamFloat<px4::params::MC_EXT_KW_R>)      _param_mc_ext_kw_r,
+		(ParamFloat<px4::params::MC_EXT_KW_P>)      _param_mc_ext_kw_p,
+		(ParamFloat<px4::params::MC_EXT_KW_Y>)      _param_mc_ext_kw_y,
 
 		(ParamFloat<px4::params::MC_ROLLRATE_MAX>)  _param_mc_rollrate_max,
 		(ParamFloat<px4::params::MC_PITCHRATE_MAX>) _param_mc_pitchrate_max,
